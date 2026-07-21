@@ -1,0 +1,816 @@
+<!DOCTYPE html>
+<html lang="pt-br" class="dark scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Design System · EnergIA Smart Meter</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: { extend: { fontFamily: { sans: ['Inter', 'ui-sans-serif', 'system-ui'] } } }
+    }
+  </script>
+  <style>
+    /* Scrollbar customizada */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: #020617; }
+    ::-webkit-scrollbar-thumb { background: #10b981; border-radius: 10px; }
+
+    /* Animação flutuante das esferas */
+    @keyframes float {
+      0%, 100% { transform: translateY(0px) translateX(-50%); }
+      50% { transform: translateY(-30px) translateX(-50%); }
+    }
+    @keyframes float2 {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(20px); }
+    }
+    @keyframes marquee {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes counterUp {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .float-orb-1 { animation: float 8s ease-in-out infinite; }
+    .float-orb-2 { animation: float2 6s ease-in-out infinite; }
+    .marquee-track { animation: marquee 20s linear infinite; }
+    .fade-in-up { animation: fadeInUp 0.7s ease forwards; }
+
+    /* Typing cursor */
+    @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }
+    .cursor { animation: blink 1s step-end infinite; }
+
+    /* Pulse ring */
+    @keyframes ping { 75%, 100% { transform: scale(2); opacity: 0; } }
+    .animate-ping { animation: ping 1s cubic-bezier(0, 0, 0.2, 1) infinite; }
+
+    /* Chart bar fill */
+    @keyframes barFill {
+      from { height: 0%; }
+      to { height: var(--bar-h); }
+    }
+    .bar-fill { animation: barFill 1.2s ease-out forwards; }
+
+    /* WhatsApp bubble */
+    @keyframes popIn {
+      from { opacity: 0; transform: scale(0.8) translateY(10px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    .pop-in-1 { animation: popIn 0.4s ease 0.2s both; }
+    .pop-in-2 { animation: popIn 0.4s ease 0.9s both; }
+    .pop-in-3 { animation: popIn 0.4s ease 1.6s both; }
+  </style>
+</head>
+<body class="bg-slate-950 text-slate-50 font-sans antialiased">
+
+  <!-- ===================== NAV FIXA ===================== -->
+  <nav class="fixed top-0 left-0 right-0 z-50 bg-slate-950/90 backdrop-blur-md border-b border-slate-800 overflow-x-auto">
+    <div class="flex items-center gap-1 px-4 py-3 min-w-max">
+      <span class="text-emerald-400 font-bold text-sm mr-3 shrink-0">EnergIA DS</span>
+      <a href="#s0"  class="text-slate-300 hover:text-white text-xs font-medium px-3 py-1.5 rounded-full hover:bg-white/10 whitespace-nowrap transition-colors">0 · Hero Clone</a>
+      <a href="#s1"  class="text-slate-300 hover:text-white text-xs font-medium px-3 py-1.5 rounded-full hover:bg-white/10 whitespace-nowrap transition-colors">1 · Tipografia</a>
+      <a href="#s2"  class="text-slate-300 hover:text-white text-xs font-medium px-3 py-1.5 rounded-full hover:bg-white/10 whitespace-nowrap transition-colors">2 · Cores</a>
+      <a href="#s3"  class="text-slate-300 hover:text-white text-xs font-medium px-3 py-1.5 rounded-full hover:bg-white/10 whitespace-nowrap transition-colors">3 · Componentes</a>
+      <a href="#s4"  class="text-slate-300 hover:text-white text-xs font-medium px-3 py-1.5 rounded-full hover:bg-white/10 whitespace-nowrap transition-colors">4 · Layout</a>
+      <a href="#s5"  class="text-slate-300 hover:text-white text-xs font-medium px-3 py-1.5 rounded-full hover:bg-white/10 whitespace-nowrap transition-colors">5 · Motion</a>
+      <a href="#s6"  class="text-slate-300 hover:text-white text-xs font-medium px-3 py-1.5 rounded-full hover:bg-white/10 whitespace-nowrap transition-colors">6 · Nav/Footer</a>
+      <a href="#s7"  class="text-slate-300 hover:text-white text-xs font-medium px-3 py-1.5 rounded-full hover:bg-white/10 whitespace-nowrap transition-colors">7 · Storyboard</a>
+      <a href="#s8"  class="text-slate-300 hover:text-white text-xs font-medium px-3 py-1.5 rounded-full hover:bg-white/10 whitespace-nowrap transition-colors">8 · Blocos Novos</a>
+      <a href="#s9"  class="text-slate-300 hover:text-white text-xs font-medium px-3 py-1.5 rounded-full hover:bg-white/10 whitespace-nowrap transition-colors">9 · Regras IA</a>
+      <a href="#s10" class="text-slate-300 hover:text-white text-xs font-medium px-3 py-1.5 rounded-full hover:bg-white/10 whitespace-nowrap transition-colors">10 · Prova de Dor &amp; Preço</a>
+    </div>
+  </nav>
+
+  <main class="pt-14">
+
+    <!-- ============================================================ -->
+    <!-- 0. HERO CLONE EXATO                                          -->
+    <!-- ============================================================ -->
+    <section id="s0" class="relative overflow-hidden bg-slate-50 dark:bg-slate-950 py-20 sm:py-28 lg:py-36">
+      <div class="absolute inset-0 pointer-events-none" aria-hidden="true">
+        <div class="absolute -top-40 left-1/2 float-orb-1 w-[900px] h-[600px] bg-emerald-500/10 dark:bg-emerald-500/8 rounded-full blur-3xl"></div>
+        <div class="absolute -bottom-20 right-1/4 float-orb-2 w-[600px] h-[400px] bg-cyan-500/10 dark:bg-cyan-500/8 rounded-full blur-3xl"></div>
+      </div>
+      <div class="absolute top-4 left-1/2 -translate-x-1/2 text-xs font-mono text-emerald-400/60 uppercase tracking-widest">— Seção 0 · Hero Clone Exato do Site Atual —</div>
+      <div class="relative max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+        <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-700 dark:bg-emerald-500/10 dark:text-emerald-400 border border-emerald-200 dark:border-emerald-500/20 mb-6">
+          <span class="relative flex h-2 w-2" aria-hidden="true">
+            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+            <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+          </span>
+          Monitoramento IoT em tempo real
+        </span>
+        <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-slate-900 dark:text-white leading-tight mb-6">
+          Enxergue sua energia em
+          <span class="bg-gradient-to-r from-emerald-500 to-cyan-500 bg-clip-text text-transparent">tempo real</span>
+        </h1>
+        <p class="text-lg sm:text-xl text-slate-600 dark:text-slate-400 max-w-2xl mx-auto mb-10 leading-relaxed">
+          Monitore o consumo, preveja sua fatura e descubra quais aparelhos pesam na conta.
+          Tudo com inteligência artificial, direto no seu painel.
+        </p>
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-3">
+          <a href="#" class="w-full sm:w-auto inline-flex items-center justify-center px-8 py-3.5 rounded-xl text-base font-semibold text-white bg-gradient-to-r from-emerald-500 to-cyan-500 hover:opacity-90 active:scale-95 transition-all duration-150 shadow-lg shadow-emerald-500/25">
+            Cadastre-se gratuitamente
+          </a>
+          <a href="#" class="w-full sm:w-auto inline-flex items-center justify-center px-8 py-3.5 rounded-xl text-base font-semibold text-slate-700 dark:text-slate-200 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-700 active:scale-95 transition-all duration-150 shadow-sm">
+            Já tenho conta — Entrar
+          </a>
+          <a href="#" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-xl text-base font-medium text-slate-500 dark:text-slate-400 hover:text-emerald-600 dark:hover:text-emerald-400 active:scale-95 transition-all duration-150">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
+            Documentação
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- 1. TIPOGRAFIA                                                 -->
+    <!-- ============================================================ -->
+    <section id="s1" class="border-t border-slate-800 py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <p class="text-xs font-mono text-emerald-400/60 uppercase tracking-widest mb-2">Seção 1</p>
+      <h2 class="text-3xl font-bold text-white mb-12">Tipografia <span class="text-slate-500 text-xl font-normal">— Fonte: Inter (Google Fonts)</span></h2>
+      <div class="flex flex-col divide-y divide-slate-800">
+        <div class="py-6 flex flex-col sm:flex-row sm:items-baseline justify-between gap-3">
+          <div class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white leading-tight">Heading 1</div>
+          <code class="text-emerald-400 text-xs font-mono bg-slate-900 px-3 py-1.5 rounded-lg">text-6xl font-extrabold tracking-tight leading-tight</code>
+        </div>
+        <div class="py-6 flex flex-col sm:flex-row sm:items-baseline justify-between gap-3">
+          <div class="text-3xl sm:text-4xl font-bold text-white">Heading 2</div>
+          <code class="text-emerald-400 text-xs font-mono bg-slate-900 px-3 py-1.5 rounded-lg">text-4xl font-bold</code>
+        </div>
+        <div class="py-6 flex flex-col sm:flex-row sm:items-baseline justify-between gap-3">
+          <div class="text-lg font-semibold text-white">Heading 3</div>
+          <code class="text-emerald-400 text-xs font-mono bg-slate-900 px-3 py-1.5 rounded-lg">text-lg font-semibold</code>
+        </div>
+        <div class="py-6 flex flex-col sm:flex-row sm:items-baseline justify-between gap-3">
+          <div class="text-lg sm:text-xl text-slate-400 leading-relaxed">Parágrafo grande — subtítulos de seção</div>
+          <code class="text-emerald-400 text-xs font-mono bg-slate-900 px-3 py-1.5 rounded-lg">text-xl text-slate-400 leading-relaxed</code>
+        </div>
+        <div class="py-6 flex flex-col sm:flex-row sm:items-baseline justify-between gap-3">
+          <div class="text-sm text-slate-400 leading-relaxed">Parágrafo pequeno — corpo de cards e descrições</div>
+          <code class="text-emerald-400 text-xs font-mono bg-slate-900 px-3 py-1.5 rounded-lg">text-sm text-slate-400 leading-relaxed</code>
+        </div>
+        <div class="py-6 flex flex-col sm:flex-row sm:items-baseline justify-between gap-3">
+          <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">Badge Live Text</span>
+          <code class="text-emerald-400 text-xs font-mono bg-slate-900 px-3 py-1.5 rounded-lg">text-xs font-semibold rounded-full</code>
+        </div>
+        <div class="py-6 flex flex-col sm:flex-row sm:items-baseline justify-between gap-3">
+          <div class="text-4xl font-extrabold bg-gradient-to-r from-emerald-500 to-cyan-500 bg-clip-text text-transparent">Texto Gradiente</div>
+          <code class="text-emerald-400 text-xs font-mono bg-slate-900 px-3 py-1.5 rounded-lg">bg-gradient-to-r from-emerald-500 to-cyan-500 bg-clip-text text-transparent</code>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- 2. CORES E SUPERFÍCIES                                        -->
+    <!-- ============================================================ -->
+    <section id="s2" class="border-t border-slate-800 py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <p class="text-xs font-mono text-emerald-400/60 uppercase tracking-widest mb-2">Seção 2</p>
+      <h2 class="text-3xl font-bold text-white mb-12">Cores e Superfícies</h2>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+
+        <!-- Backgrounds -->
+        <div class="flex flex-col gap-3">
+          <h3 class="text-sm font-semibold text-slate-400 uppercase tracking-wider mb-1">Backgrounds</h3>
+          <div class="h-20 bg-slate-950 border border-slate-700 rounded-xl flex items-end p-3"><span class="text-xs font-mono text-slate-500">bg-slate-950 · Página / Hero</span></div>
+          <div class="h-20 bg-slate-900 border border-slate-700 rounded-xl flex items-end p-3"><span class="text-xs font-mono text-slate-500">bg-slate-900 · Seção alternada</span></div>
+          <div class="h-20 bg-slate-800/50 border border-slate-700/50 rounded-xl flex items-end p-3"><span class="text-xs font-mono text-slate-500">bg-slate-800/50 · Cards</span></div>
+          <div class="h-20 bg-white/80 border border-slate-200 rounded-xl flex items-end p-3"><span class="text-xs font-mono text-slate-400">bg-white/80 · Navbar (light)</span></div>
+        </div>
+
+        <!-- Gradientes -->
+        <div class="flex flex-col gap-3">
+          <h3 class="text-sm font-semibold text-slate-400 uppercase tracking-wider mb-1">Gradientes</h3>
+          <div class="h-20 bg-gradient-to-r from-emerald-500 to-cyan-500 rounded-xl flex items-end p-3"><span class="text-xs font-semibold text-white">from-emerald-500 to-cyan-500 · Marca</span></div>
+          <div class="h-20 bg-gradient-to-br from-violet-500 to-fuchsia-500 rounded-xl flex items-end p-3"><span class="text-xs font-semibold text-white">from-violet-500 to-fuchsia-500 · IA</span></div>
+          <div class="h-20 bg-gradient-to-br from-cyan-500 to-emerald-500 rounded-xl flex items-end p-3"><span class="text-xs font-semibold text-white">from-cyan-500 to-emerald-500 · NILM</span></div>
+          <div class="h-20 relative overflow-hidden rounded-xl border border-emerald-500/20 flex items-end p-3">
+            <div class="absolute inset-0 bg-emerald-500/10 blur-xl"></div>
+            <span class="relative text-xs font-mono text-emerald-400">bg-emerald-500/10 blur-3xl · Glow Orb</span>
+          </div>
+        </div>
+
+        <!-- Bordas e Estados -->
+        <div class="flex flex-col gap-3">
+          <h3 class="text-sm font-semibold text-slate-400 uppercase tracking-wider mb-1">Bordas e Estados</h3>
+          <div class="h-20 border border-slate-700/50 rounded-xl flex items-end p-3"><span class="text-xs font-mono text-slate-500">border-slate-700/50 · Padrão</span></div>
+          <div class="h-20 border border-emerald-500/30 bg-emerald-500/5 rounded-xl flex items-end p-3"><span class="text-xs font-mono text-emerald-400">border-emerald-500/30 · Hover ⚡</span></div>
+          <div class="h-20 border border-violet-500/30 bg-violet-500/5 rounded-xl flex items-end p-3"><span class="text-xs font-mono text-violet-400">border-violet-500/30 · Hover 🤖</span></div>
+          <div class="h-20 border border-cyan-500/30 bg-cyan-500/5 rounded-xl flex items-end p-3"><span class="text-xs font-mono text-cyan-400">border-cyan-500/30 · Hover 🔍</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- 3. COMPONENTES                                                -->
+    <!-- ============================================================ -->
+    <section id="s3" class="border-t border-slate-800 py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <p class="text-xs font-mono text-emerald-400/60 uppercase tracking-widest mb-2">Seção 3</p>
+      <h2 class="text-3xl font-bold text-white mb-12">Componentes de UI</h2>
+      <div class="flex flex-col gap-14">
+
+        <!-- Botões -->
+        <div>
+          <h3 class="text-base font-semibold text-slate-400 mb-4">Botões — Estados lado a lado</h3>
+          <div class="bg-slate-900 border border-slate-800 rounded-2xl p-8 flex flex-wrap gap-8 items-center">
+            <div class="flex flex-col items-center gap-2">
+              <button class="px-8 py-3.5 rounded-xl text-base font-semibold text-white bg-gradient-to-r from-emerald-500 to-cyan-500 shadow-lg shadow-emerald-500/25">Primário Default</button>
+              <span class="text-xs text-slate-500">Default</span>
+            </div>
+            <div class="flex flex-col items-center gap-2">
+              <button class="px-8 py-3.5 rounded-xl text-base font-semibold text-white bg-gradient-to-r from-emerald-500 to-cyan-500 shadow-lg shadow-emerald-500/25 opacity-90">Hover</button>
+              <span class="text-xs text-slate-500">opacity-90</span>
+            </div>
+            <div class="flex flex-col items-center gap-2">
+              <button class="px-8 py-3.5 rounded-xl text-base font-semibold text-white bg-gradient-to-r from-emerald-500 to-cyan-500 shadow-lg shadow-emerald-500/25 scale-95">Active</button>
+              <span class="text-xs text-slate-500">scale-95</span>
+            </div>
+            <div class="flex flex-col items-center gap-2">
+              <button class="px-8 py-3.5 rounded-xl text-base font-semibold text-slate-200 bg-slate-800 border border-slate-700 shadow-sm">Secundário</button>
+              <span class="text-xs text-slate-500">Default</span>
+            </div>
+            <div class="flex flex-col items-center gap-2">
+              <button class="px-8 py-3.5 rounded-xl text-base font-semibold text-slate-200 bg-slate-700 border border-slate-700 shadow-sm">Hover</button>
+              <span class="text-xs text-slate-500">bg-slate-700</span>
+            </div>
+            <div class="flex flex-col items-center gap-2">
+              <a href="#" class="inline-flex items-center gap-2 px-8 py-3.5 rounded-xl text-base font-medium text-slate-400 hover:text-emerald-400 transition-colors">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
+                Link c/ ícone
+              </a>
+              <span class="text-xs text-slate-500">Ghost</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Badge -->
+        <div>
+          <h3 class="text-base font-semibold text-slate-400 mb-4">Badge / Indicador Live</h3>
+          <div class="bg-slate-900 border border-slate-800 rounded-2xl p-8">
+            <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
+              <span class="relative flex h-2 w-2">
+                <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+              </span>
+              Monitoramento IoT em tempo real
+            </span>
+          </div>
+        </div>
+
+        <!-- Feature Cards — os 3 do site real -->
+        <div>
+          <h3 class="text-base font-semibold text-slate-400 mb-4">Feature Cards — extraídos do site ao vivo (estados Default → Hover simulado)</h3>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8 bg-slate-900 border border-slate-800 rounded-2xl p-8">
+            <!-- Card 1 -->
+            <article class="group relative flex flex-col gap-4 p-6 rounded-2xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700/50 hover:border-emerald-300 dark:hover:border-emerald-500/30 hover:shadow-lg hover:shadow-emerald-500/5 transition-all duration-200">
+              <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-emerald-500 to-cyan-500 flex items-center justify-center text-2xl shrink-0">⚡</div>
+              <div>
+                <h3 class="text-lg font-semibold text-slate-900 dark:text-white mb-2">Monitoramento em Tempo Real</h3>
+                <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">Veja o consumo a cada 5 segundos diretamente no seu painel. Dados precisos capturados pelo seu Smart Meter.</p>
+              </div>
+            </article>
+            <!-- Card 2 -->
+            <article class="group relative flex flex-col gap-4 p-6 rounded-2xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700/50 hover:border-violet-300 dark:hover:border-violet-500/30 hover:shadow-lg hover:shadow-violet-500/5 transition-all duration-200">
+              <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-violet-500 to-fuchsia-500 flex items-center justify-center text-2xl shrink-0">🤖</div>
+              <div>
+                <h3 class="text-lg font-semibold text-slate-900 dark:text-white mb-2">Previsão de Fatura com IA</h3>
+                <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">Saiba o valor estimado da sua conta antes do fechamento. Nossa IA projeta o total com alta precisão.</p>
+              </div>
+            </article>
+            <!-- Card 3 -->
+            <article class="group relative flex flex-col gap-4 p-6 rounded-2xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700/50 hover:border-cyan-300 dark:hover:border-cyan-500/30 hover:shadow-lg hover:shadow-cyan-500/5 transition-all duration-200 sm:col-span-2 lg:col-span-1">
+              <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-cyan-500 to-emerald-500 flex items-center justify-center text-2xl shrink-0">🔍</div>
+              <div>
+                <h3 class="text-lg font-semibold text-slate-900 dark:text-white mb-2">Identifique Aparelhos</h3>
+                <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">NILM detecta cada aparelho pela assinatura de consumo. Sem sensores extras nas tomadas.</p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- 4. LAYOUT                                                     -->
+    <!-- ============================================================ -->
+    <section id="s4" class="border-t border-slate-800 py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <p class="text-xs font-mono text-emerald-400/60 uppercase tracking-widest mb-2">Seção 4</p>
+      <h2 class="text-3xl font-bold text-white mb-12">Layout e Espaçamento</h2>
+      <div class="flex flex-col gap-10">
+        <div>
+          <h3 class="text-sm font-semibold text-slate-400 mb-3">Containers</h3>
+          <div class="space-y-3">
+            <div class="border border-slate-700 rounded-xl p-3 bg-slate-900">
+              <div class="max-w-4xl mx-auto h-10 bg-slate-800 border border-slate-700 rounded-lg flex items-center justify-center text-xs font-mono text-slate-400">max-w-4xl mx-auto — Hero centralizado</div>
+            </div>
+            <div class="border border-slate-700 rounded-xl p-3 bg-slate-900">
+              <div class="max-w-7xl mx-auto h-10 bg-slate-800 border border-slate-700 rounded-lg flex items-center justify-center text-xs font-mono text-slate-400">max-w-7xl mx-auto — Grid de features</div>
+            </div>
+            <div class="border border-slate-700 rounded-xl p-3 bg-slate-900">
+              <div class="max-w-2xl mx-auto h-10 bg-slate-800 border border-slate-700 rounded-lg flex items-center justify-center text-xs font-mono text-slate-400">max-w-2xl mx-auto — CTA final</div>
+            </div>
+          </div>
+        </div>
+        <div>
+          <h3 class="text-sm font-semibold text-slate-400 mb-3">Grid 3 colunas responsivo</h3>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8 bg-slate-900 p-6 rounded-xl border border-slate-800">
+            <div class="h-20 bg-slate-800 border border-slate-700 rounded-xl flex items-center justify-center text-xs font-mono text-slate-400">col 1 — w/ glow ⚡</div>
+            <div class="h-20 bg-slate-800 border border-slate-700 rounded-xl flex items-center justify-center text-xs font-mono text-slate-400">col 2 — w/ glow 🤖</div>
+            <div class="h-20 bg-slate-800 border border-slate-700 rounded-xl flex items-center justify-center text-xs font-mono text-slate-400 sm:col-span-2 lg:col-span-1">col 3 — sm:span-2 / lg:span-1 🔍</div>
+          </div>
+        </div>
+        <div>
+          <h3 class="text-sm font-semibold text-slate-400 mb-3">Padding vertical de seções</h3>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div class="bg-slate-900 border border-slate-800 rounded-xl py-10 sm:py-14 flex items-center justify-center text-xs font-mono text-slate-400">py-20 sm:py-24 — Padrão Features/CTA</div>
+            <div class="bg-slate-900 border border-slate-800 rounded-xl py-14 sm:py-20 flex items-center justify-center text-xs font-mono text-slate-400">py-20 sm:py-28 lg:py-36 — Hero</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- 5. MOTION                                                     -->
+    <!-- ============================================================ -->
+    <section id="s5" class="border-t border-slate-800 py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <p class="text-xs font-mono text-emerald-400/60 uppercase tracking-widest mb-2">Seção 5</p>
+      <h2 class="text-3xl font-bold text-white mb-12">Motion e Interação</h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div class="bg-slate-900 border border-slate-800 rounded-2xl p-8 flex flex-col items-center justify-center gap-4 text-center">
+          <span class="relative flex h-8 w-8">
+            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+            <span class="relative inline-flex rounded-full h-8 w-8 bg-emerald-500"></span>
+          </span>
+          <div>
+            <p class="font-semibold text-white">Animate Ping</p>
+            <code class="text-xs text-emerald-400 font-mono">animate-ping</code>
+          </div>
+        </div>
+        <div class="bg-slate-900 border border-slate-800 rounded-2xl p-8 flex flex-col items-center justify-center gap-4 text-center">
+          <button class="px-6 py-3 rounded-xl text-white bg-gradient-to-r from-emerald-500 to-cyan-500 hover:opacity-90 active:scale-95 transition-all duration-150 shadow-lg shadow-emerald-500/25 cursor-pointer">Click &amp; Hold</button>
+          <div>
+            <p class="font-semibold text-white">Scale on Active</p>
+            <code class="text-xs text-emerald-400 font-mono">active:scale-95 duration-150</code>
+          </div>
+        </div>
+        <div class="bg-slate-900 border border-slate-800 rounded-2xl p-8 flex flex-col items-center justify-center gap-4 text-center">
+          <div class="w-full max-w-xs p-4 rounded-xl bg-slate-800/50 border border-slate-700/50 hover:border-emerald-500/30 hover:shadow-lg hover:shadow-emerald-500/5 transition-all duration-200 cursor-pointer">
+            <p class="text-slate-300 text-sm">Hover neste card</p>
+          </div>
+          <div>
+            <p class="font-semibold text-white">Card Glow Lift</p>
+            <code class="text-xs text-emerald-400 font-mono">hover:border + hover:shadow duration-200</code>
+          </div>
+        </div>
+        <div class="bg-slate-900 border border-slate-800 rounded-2xl p-8 flex flex-col items-center justify-center gap-4 text-center relative overflow-hidden">
+          <div class="absolute inset-0 flex items-center justify-center pointer-events-none">
+            <div class="w-32 h-32 bg-emerald-500/20 rounded-full blur-2xl float-orb-2"></div>
+          </div>
+          <div class="relative z-10 text-center">
+            <p class="font-semibold text-white">Orb Flutuante</p>
+            <code class="text-xs text-emerald-400 font-mono">animation: float 8s ease-in-out infinite</code>
+          </div>
+        </div>
+        <div class="bg-slate-900 border border-slate-800 rounded-2xl p-8 flex flex-col items-center justify-center gap-4 text-center">
+          <p class="text-emerald-400 text-sm font-semibold">transition-colors on hover</p>
+          <a href="#" class="text-sm font-medium text-slate-600 hover:text-emerald-600 dark:text-slate-300 dark:hover:text-emerald-400 transition-colors">Link de Navegação ↗</a>
+          <code class="text-xs text-emerald-400 font-mono">hover:text-emerald-400 transition-colors</code>
+        </div>
+        <div class="bg-slate-900 border border-slate-800 rounded-2xl p-8 flex flex-col items-center justify-center gap-4 text-center">
+          <div class="inline-flex items-center px-4 py-2 rounded-lg text-sm font-medium bg-gradient-to-r from-emerald-500 to-cyan-500 text-white hover:opacity-90 transition-opacity shadow-sm cursor-pointer">Navbar CTA</div>
+          <div>
+            <p class="font-semibold text-white">Opacity Hover</p>
+            <code class="text-xs text-emerald-400 font-mono">hover:opacity-90 transition-opacity</code>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- 6. NAV E FOOTER                                               -->
+    <!-- ============================================================ -->
+    <section id="s6" class="border-t border-slate-800 py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <p class="text-xs font-mono text-emerald-400/60 uppercase tracking-widest mb-2">Seção 6</p>
+      <h2 class="text-3xl font-bold text-white mb-12">Estrutura — Navbar &amp; Footer</h2>
+      <div class="flex flex-col gap-8">
+        <div>
+          <h3 class="text-sm font-semibold text-slate-400 mb-3">Navbar (replicada do site)</h3>
+          <nav class="w-full bg-white/80 dark:bg-slate-900/80 backdrop-blur-sm border border-slate-200 dark:border-slate-800 rounded-xl">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+              <div class="flex items-center justify-between h-16">
+                <a href="#" class="flex items-baseline gap-1.5 shrink-0">
+                  <span class="text-lg font-bold bg-gradient-to-r from-emerald-500 to-cyan-500 bg-clip-text text-transparent">EnergIA</span>
+                  <span class="text-sm font-medium text-slate-500 dark:text-slate-400 whitespace-nowrap">· Smart Meter</span>
+                </a>
+                <div class="hidden md:flex items-center gap-6">
+                  <a href="#" class="text-sm font-medium text-slate-600 hover:text-emerald-600 dark:text-slate-300 dark:hover:text-emerald-400 transition-colors">Início</a>
+                  <a href="#" class="text-sm font-medium text-slate-600 hover:text-emerald-600 dark:text-slate-300 dark:hover:text-emerald-400 transition-colors">Cadastre-se</a>
+                  <a href="#" class="inline-flex items-center px-4 py-2 rounded-lg text-sm font-medium bg-gradient-to-r from-emerald-500 to-cyan-500 text-white hover:opacity-90 transition-opacity shadow-sm">Entrar</a>
+                </div>
+                <button class="p-2 rounded-lg text-slate-500 hover:text-slate-700 hover:bg-slate-100 dark:text-slate-400 dark:hover:text-slate-200 dark:hover:bg-slate-800 transition-colors">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364-6.364l-.707.707M6.343 17.657l-.707.707M17.657 17.657l-.707-.707M6.343 6.343l-.707-.707M12 7a5 5 0 100 10A5 5 0 0012 7z"/></svg>
+                </button>
+              </div>
+            </div>
+          </nav>
+        </div>
+        <div>
+          <h3 class="text-sm font-semibold text-slate-400 mb-3">Footer (replicado do site)</h3>
+          <footer class="bg-white border border-slate-200 dark:bg-slate-900 dark:border-slate-800 rounded-xl">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col sm:flex-row items-center justify-between gap-2">
+              <span class="flex items-baseline gap-1.5">
+                <span class="text-sm font-semibold bg-gradient-to-r from-emerald-500 to-cyan-500 bg-clip-text text-transparent">EnergIA</span>
+                <span class="text-xs font-medium text-slate-500 dark:text-slate-400 whitespace-nowrap">· Smart Meter</span>
+              </span>
+              <p class="text-sm text-slate-500 dark:text-slate-400">© 2026 EnergIA · Smart Meter. Todos os direitos reservados.</p>
+            </div>
+          </footer>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- 7. STORYBOARD DA APLICAÇÃO (do app-storyboard.md)            -->
+    <!-- ============================================================ -->
+    <section id="s7" class="border-t border-slate-800 py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <p class="text-xs font-mono text-emerald-400/60 uppercase tracking-widest mb-2">Seção 7 — Fonte: app-storyboard.md</p>
+      <h2 class="text-3xl font-bold text-white mb-4">Storyboard da Aplicação</h2>
+      <p class="text-slate-400 mb-12 max-w-2xl">A narrativa que a nova LP deve contar, em ordem. Use isto para alinhar a equipe antes de decidir animações.</p>
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+
+        <div class="flex flex-col gap-4 p-6 rounded-2xl bg-slate-900 border border-slate-800 hover:border-emerald-500/30 transition-all duration-200">
+          <div class="flex items-center gap-3">
+            <div class="w-8 h-8 rounded-full bg-emerald-500/20 border border-emerald-500/40 flex items-center justify-center text-emerald-400 font-bold text-sm">1</div>
+            <h3 class="font-semibold text-white">O Problema &amp; A Promessa</h3>
+          </div>
+          <p class="text-sm text-slate-400 leading-relaxed">O usuário não sabe quanto vai vir de conta. A promessa: visão de raio-x do consumo em tempo real.</p>
+          <div class="mt-auto pt-4 border-t border-slate-800">
+            <p class="text-xs text-emerald-400 font-mono">→ Hero com mockup animado (kWh pulsando a cada 5s)</p>
+          </div>
+        </div>
+
+        <div class="flex flex-col gap-4 p-6 rounded-2xl bg-slate-900 border border-slate-800 hover:border-cyan-500/30 transition-all duration-200">
+          <div class="flex items-center gap-3">
+            <div class="w-8 h-8 rounded-full bg-cyan-500/20 border border-cyan-500/40 flex items-center justify-center text-cyan-400 font-bold text-sm">2</div>
+            <h3 class="font-semibold text-white">Como Funciona (IoT)</h3>
+          </div>
+          <p class="text-sm text-slate-400 leading-relaxed">Smart Meter → MQTT → TimescaleDB → Painel. Instalou, conectou, economizou.</p>
+          <div class="mt-auto pt-4 border-t border-slate-800">
+            <p class="text-xs text-cyan-400 font-mono">→ Diagrama animado: Casa → Nuvem → Celular</p>
+          </div>
+        </div>
+
+        <div class="flex flex-col gap-4 p-6 rounded-2xl bg-slate-900 border border-slate-800 hover:border-violet-500/30 transition-all duration-200">
+          <div class="flex items-center gap-3">
+            <div class="w-8 h-8 rounded-full bg-violet-500/20 border border-violet-500/40 flex items-center justify-center text-violet-400 font-bold text-sm">3</div>
+            <h3 class="font-semibold text-white">Poder da IA (NILM &amp; Forecast)</h3>
+          </div>
+          <p class="text-sm text-slate-400 leading-relaxed">Previsão de fatura + identificação de aparelhos + tarifas ANEEL. Não somos só um gráfico.</p>
+          <div class="mt-auto pt-4 border-t border-slate-800">
+            <p class="text-xs text-violet-400 font-mono">→ Grid 3 cards ou abas interativas</p>
+          </div>
+        </div>
+
+        <div class="flex flex-col gap-4 p-6 rounded-2xl bg-slate-900 border border-slate-800 hover:border-emerald-500/30 transition-all duration-200">
+          <div class="flex items-center gap-3">
+            <div class="w-8 h-8 rounded-full bg-emerald-500/20 border border-emerald-500/40 flex items-center justify-center text-emerald-400 font-bold text-sm">4</div>
+            <h3 class="font-semibold text-white">Assistente no WhatsApp</h3>
+          </div>
+          <p class="text-sm text-slate-400 leading-relaxed">A EnergIA vai até o usuário. Alertas de bandeira, consumo por dia e respostas em chat.</p>
+          <div class="mt-auto pt-4 border-t border-slate-800">
+            <p class="text-xs text-emerald-400 font-mono">→ Balões de chat animados (pop-in sequencial)</p>
+          </div>
+        </div>
+
+        <div class="flex flex-col gap-4 p-6 rounded-2xl bg-slate-900 border border-slate-800 hover:border-slate-600 transition-all duration-200">
+          <div class="flex items-center gap-3">
+            <div class="w-8 h-8 rounded-full bg-slate-700 border border-slate-600 flex items-center justify-center text-slate-400 font-bold text-sm">5</div>
+            <h3 class="font-semibold text-white">Prova de Tecnologia</h3>
+          </div>
+          <p class="text-sm text-slate-400 leading-relaxed">Arquitetura robusta: Django · TimescaleDB · MQTT · scikit-learn · Evolution API.</p>
+          <div class="mt-auto pt-4 border-t border-slate-800">
+            <p class="text-xs text-slate-400 font-mono">→ Faixa Marquee com logos/tech stack</p>
+          </div>
+        </div>
+
+        <div class="flex flex-col gap-4 p-6 rounded-2xl bg-gradient-to-br from-emerald-500/10 to-cyan-500/10 border border-emerald-500/30 hover:border-emerald-500/50 transition-all duration-200">
+          <div class="flex items-center gap-3">
+            <div class="w-8 h-8 rounded-full bg-emerald-500 flex items-center justify-center text-white font-bold text-sm">6</div>
+            <h3 class="font-semibold text-white">CTA Final</h3>
+          </div>
+          <p class="text-sm text-slate-400 leading-relaxed">Cadastre-se em menos de 1 minuto. Sem cartão. Fundo vibrante com brilho "respirando".</p>
+          <div class="mt-auto pt-4 border-t border-emerald-500/20">
+            <p class="text-xs text-emerald-400 font-mono">→ Orb pulsante + botão gradiente gigante</p>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- 8. BLOCOS NOVOS (do wireframe-blueprint.md)                   -->
+    <!-- ============================================================ -->
+    <section id="s8" class="border-t border-slate-800 py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <p class="text-xs font-mono text-emerald-400/60 uppercase tracking-widest mb-2">Seção 8 — Fonte: wireframe-blueprint.md</p>
+      <h2 class="text-3xl font-bold text-white mb-4">Blocos Novos para a LP</h2>
+      <p class="text-slate-400 mb-12 max-w-2xl">Componentes que ainda <span class="text-amber-400 font-semibold">NÃO existem</span> no site atual mas estão planejados no Blueprint. Demos visuais para a equipe avaliar.</p>
+
+      <!-- BLOCO: Marquee (Tech Stack Ticker) -->
+      <div class="mb-14">
+        <h3 class="text-base font-semibold text-slate-400 mb-1">Marquee — Ticker de Tecnologias <span class="text-amber-400 text-xs ml-2">NOVO</span></h3>
+        <p class="text-sm text-slate-500 mb-4">Faixa horizontal infinita que transmite credibilidade técnica.</p>
+        <div class="bg-slate-900 border border-slate-800 rounded-2xl py-6 overflow-hidden">
+          <div class="flex whitespace-nowrap marquee-track gap-12">
+            <span class="text-slate-500 font-semibold text-sm">Django</span>
+            <span class="text-slate-500 font-semibold text-sm">TimescaleDB</span>
+            <span class="text-slate-500 font-semibold text-sm">MQTT / IoT</span>
+            <span class="text-slate-500 font-semibold text-sm">scikit-learn</span>
+            <span class="text-slate-500 font-semibold text-sm">Evolution API</span>
+            <span class="text-slate-500 font-semibold text-sm">LangChain / RAG</span>
+            <span class="text-slate-500 font-semibold text-sm">ANEEL</span>
+            <span class="text-slate-500 font-semibold text-sm">Docker</span>
+            <span class="text-slate-500 font-semibold text-sm">PostgreSQL 16</span>
+            <span class="text-slate-500 font-semibold text-sm">Django REST</span>
+            <!-- repeat for seamless loop -->
+            <span class="text-slate-500 font-semibold text-sm">Django</span>
+            <span class="text-slate-500 font-semibold text-sm">TimescaleDB</span>
+            <span class="text-slate-500 font-semibold text-sm">MQTT / IoT</span>
+            <span class="text-slate-500 font-semibold text-sm">scikit-learn</span>
+            <span class="text-slate-500 font-semibold text-sm">Evolution API</span>
+            <span class="text-slate-500 font-semibold text-sm">LangChain / RAG</span>
+            <span class="text-slate-500 font-semibold text-sm">ANEEL</span>
+            <span class="text-slate-500 font-semibold text-sm">Docker</span>
+            <span class="text-slate-500 font-semibold text-sm">PostgreSQL 16</span>
+            <span class="text-slate-500 font-semibold text-sm">Django REST</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- BLOCO: Diagrama IoT -->
+      <div class="mb-14">
+        <h3 class="text-base font-semibold text-slate-400 mb-1">Diagrama IoT — Como Funciona <span class="text-amber-400 text-xs ml-2">NOVO</span></h3>
+        <p class="text-sm text-slate-500 mb-4">Fluxo visual explicando o caminho do dado do medidor ao painel.</p>
+        <div class="bg-slate-900 border border-slate-800 rounded-2xl p-8">
+          <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+            <div class="flex flex-col items-center gap-2 p-5 rounded-2xl bg-slate-800 border border-slate-700 min-w-[120px]">
+              <span class="text-3xl">🏠</span>
+              <span class="text-sm font-semibold text-white">Smart Meter</span>
+              <span class="text-xs text-slate-500">Casa do Usuário</span>
+            </div>
+            <div class="flex items-center gap-1 text-slate-600">
+              <div class="w-8 h-px bg-emerald-500/50 hidden sm:block"></div>
+              <div class="flex flex-col items-center">
+                <span class="text-xs text-emerald-400/70 font-mono">MQTT</span>
+                <span class="text-emerald-500">→</span>
+                <span class="text-xs text-emerald-400/70 font-mono">5 seg</span>
+              </div>
+              <div class="w-8 h-px bg-emerald-500/50 hidden sm:block"></div>
+            </div>
+            <div class="flex flex-col items-center gap-2 p-5 rounded-2xl bg-slate-800 border border-violet-500/30 min-w-[120px]">
+              <span class="text-3xl">☁️</span>
+              <span class="text-sm font-semibold text-white">Nuvem + IA</span>
+              <span class="text-xs text-slate-500">TimescaleDB</span>
+            </div>
+            <div class="flex items-center gap-1 text-slate-600">
+              <div class="w-8 h-px bg-cyan-500/50 hidden sm:block"></div>
+              <div class="flex flex-col items-center">
+                <span class="text-xs text-cyan-400/70 font-mono">REST</span>
+                <span class="text-cyan-500">→</span>
+                <span class="text-xs text-cyan-400/70 font-mono">real-time</span>
+              </div>
+              <div class="w-8 h-px bg-cyan-500/50 hidden sm:block"></div>
+            </div>
+            <div class="flex flex-col items-center gap-2 p-5 rounded-2xl bg-slate-800 border border-cyan-500/30 min-w-[120px]">
+              <span class="text-3xl">📱</span>
+              <span class="text-sm font-semibold text-white">App / Painel</span>
+              <span class="text-xs text-slate-500">Usuário</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- BLOCO: Chart Animado (Forecast) -->
+      <div class="mb-14">
+        <h3 class="text-base font-semibold text-slate-400 mb-1">Gráfico de Forecast Animado <span class="text-amber-400 text-xs ml-2">NOVO</span></h3>
+        <p class="text-sm text-slate-500 mb-4">Barras crescendo ao entrar na tela — demonstra visualmente a previsão de fatura com IA.</p>
+        <div class="bg-slate-900 border border-slate-800 rounded-2xl p-8">
+          <div class="flex items-end gap-3 h-40 justify-center">
+            <div class="flex flex-col items-center gap-2">
+              <span class="text-xs text-slate-500">Jan</span>
+              <div class="w-10 bg-slate-700 rounded-t-md relative" style="height:70%">
+                <div class="bar-fill absolute bottom-0 left-0 right-0 bg-gradient-to-t from-emerald-600 to-emerald-400 rounded-t-md" style="--bar-h:70%; height:70%"></div>
+              </div>
+              <span class="text-xs text-emerald-400 font-mono">R$87</span>
+            </div>
+            <div class="flex flex-col items-center gap-2">
+              <span class="text-xs text-slate-500">Fev</span>
+              <div class="w-10 bg-slate-700 rounded-t-md relative" style="height:55%">
+                <div class="bar-fill absolute bottom-0 left-0 right-0 bg-gradient-to-t from-emerald-600 to-emerald-400 rounded-t-md" style="--bar-h:55%; height:55%"></div>
+              </div>
+              <span class="text-xs text-emerald-400 font-mono">R$68</span>
+            </div>
+            <div class="flex flex-col items-center gap-2">
+              <span class="text-xs text-slate-500">Mar</span>
+              <div class="w-10 bg-slate-700 rounded-t-md relative" style="height:90%">
+                <div class="bar-fill absolute bottom-0 left-0 right-0 bg-gradient-to-t from-emerald-600 to-emerald-400 rounded-t-md" style="--bar-h:90%; height:90%"></div>
+              </div>
+              <span class="text-xs text-emerald-400 font-mono">R$112</span>
+            </div>
+            <div class="flex flex-col items-center gap-2">
+              <span class="text-xs text-slate-500">Abr</span>
+              <div class="w-10 bg-slate-700 rounded-t-md relative" style="height:60%">
+                <div class="bar-fill absolute bottom-0 left-0 right-0 bg-gradient-to-t from-emerald-600 to-emerald-400 rounded-t-md" style="--bar-h:60%; height:60%"></div>
+              </div>
+              <span class="text-xs text-emerald-400 font-mono">R$74</span>
+            </div>
+            <div class="flex flex-col items-center gap-2">
+              <span class="text-xs text-slate-500">Mai IA ↗</span>
+              <div class="w-10 bg-slate-700 rounded-t-md relative" style="height:75%">
+                <div class="bar-fill absolute bottom-0 left-0 right-0 bg-gradient-to-t from-violet-600 to-fuchsia-400 rounded-t-md" style="--bar-h:75%; height:75%"></div>
+              </div>
+              <span class="text-xs text-violet-400 font-mono">~R$93</span>
+            </div>
+          </div>
+          <p class="text-center text-xs text-slate-500 mt-4">Barra em violeta = previsão IA para o mês atual</p>
+        </div>
+      </div>
+
+      <!-- BLOCO: WhatsApp Chat Animado -->
+      <div class="mb-14">
+        <h3 class="text-base font-semibold text-slate-400 mb-1">Assistente WhatsApp — Chat Animado <span class="text-amber-400 text-xs ml-2">NOVO</span></h3>
+        <p class="text-sm text-slate-500 mb-4">Conversa com o assistente IA via WhatsApp. Bolhas aparecem com atraso sequencial (pop-in).</p>
+        <div class="bg-slate-900 border border-slate-800 rounded-2xl p-8 flex justify-center">
+          <div class="w-full max-w-sm bg-slate-800 rounded-2xl overflow-hidden border border-slate-700">
+            <!-- Header WhatsApp -->
+            <div class="bg-emerald-700 px-4 py-3 flex items-center gap-3">
+              <div class="w-8 h-8 rounded-full bg-emerald-500 flex items-center justify-center text-sm font-bold text-white">E</div>
+              <div>
+                <p class="text-white text-sm font-semibold">EnergIA Assistente</p>
+                <p class="text-emerald-200 text-xs">online</p>
+              </div>
+            </div>
+            <!-- Messages -->
+            <div class="p-4 flex flex-col gap-3 bg-[#111b21]">
+              <div class="pop-in-1 self-end max-w-[75%] bg-emerald-700 text-white text-sm px-3 py-2 rounded-2xl rounded-tr-sm">
+                Quanto gastei hoje?
+              </div>
+              <div class="pop-in-2 self-start max-w-[80%] bg-slate-700 text-slate-100 text-sm px-3 py-2 rounded-2xl rounded-tl-sm">
+                Você consumiu <span class="text-emerald-300 font-semibold">R$ 12,50</span> hoje. O ar-condicionado foi responsável por <span class="text-emerald-300 font-semibold">40%</span> desse valor. 💡
+              </div>
+              <div class="pop-in-3 self-start max-w-[80%] bg-slate-700 text-slate-100 text-sm px-3 py-2 rounded-2xl rounded-tl-sm">
+                ⚠️ <span class="text-amber-300 font-semibold">Bandeira Vermelha</span> ativa este mês. Reduza o uso entre 18h–21h para economizar.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- 9. REGRAS PARA IAS                                           -->
+    <!-- ============================================================ -->
+    <section id="s9" class="border-t border-slate-800 py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-20">
+      <p class="text-xs font-mono text-emerald-400/60 uppercase tracking-widest mb-2">Seção 9 — Regras para IAs</p>
+      <h2 class="text-3xl font-bold text-white mb-12">Regras Invioláveis para outras IAs gerarem código</h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+
+        <div class="flex gap-4 p-5 rounded-xl bg-slate-900 border border-slate-800">
+          <div class="w-8 h-8 rounded-lg bg-emerald-500/20 border border-emerald-500/40 flex items-center justify-center text-emerald-400 font-bold shrink-0">1</div>
+          <div>
+            <p class="font-semibold text-white mb-1">Sempre usar variante <code class="text-emerald-400">dark:</code></p>
+            <p class="text-sm text-slate-400">Todo elemento deve ter classe base (light) <strong>e</strong> <code class="text-emerald-400">dark:</code>. Ex: <code class="text-cyan-400">text-slate-900 dark:text-white</code>.</p>
+          </div>
+        </div>
+
+        <div class="flex gap-4 p-5 rounded-xl bg-slate-900 border border-slate-800">
+          <div class="w-8 h-8 rounded-lg bg-emerald-500/20 border border-emerald-500/40 flex items-center justify-center text-emerald-400 font-bold shrink-0">2</div>
+          <div>
+            <p class="font-semibold text-white mb-1">Paleta exclusiva Tailwind</p>
+            <p class="text-sm text-slate-400">Proibido usar <code class="text-red-400">#000</code>, <code class="text-red-400">black</code> ou cores arbitrárias. Use apenas: <code class="text-emerald-400">slate · emerald · cyan · violet · fuchsia</code>.</p>
+          </div>
+        </div>
+
+        <div class="flex gap-4 p-5 rounded-xl bg-slate-900 border border-slate-800">
+          <div class="w-8 h-8 rounded-lg bg-emerald-500/20 border border-emerald-500/40 flex items-center justify-center text-emerald-400 font-bold shrink-0">3</div>
+          <div>
+            <p class="font-semibold text-white mb-1">Gradiente da marca obrigatório</p>
+            <p class="text-sm text-slate-400">Botões primários: <code class="text-emerald-400">from-emerald-500 to-cyan-500</code>. Destaque IA: <code class="text-violet-400">from-violet-500 to-fuchsia-500</code>.</p>
+          </div>
+        </div>
+
+        <div class="flex gap-4 p-5 rounded-xl bg-slate-900 border border-slate-800">
+          <div class="w-8 h-8 rounded-lg bg-emerald-500/20 border border-emerald-500/40 flex items-center justify-center text-emerald-400 font-bold shrink-0">4</div>
+          <div>
+            <p class="font-semibold text-white mb-1">Fonte: Inter via Google Fonts</p>
+            <p class="text-sm text-slate-400">Sempre incluir <code class="text-emerald-400">font-sans antialiased</code> no body. Pesos: 400 · 500 · 600 · 700 · 800.</p>
+          </div>
+        </div>
+
+        <div class="flex gap-4 p-5 rounded-xl bg-slate-900 border border-slate-800">
+          <div class="w-8 h-8 rounded-lg bg-emerald-500/20 border border-emerald-500/40 flex items-center justify-center text-emerald-400 font-bold shrink-0">5</div>
+          <div>
+            <p class="font-semibold text-white mb-1">Raio de borda: <code class="text-emerald-400">rounded-xl</code> ou <code class="text-emerald-400">rounded-2xl</code></p>
+            <p class="text-sm text-slate-400">Nunca <code class="text-red-400">rounded-sm</code> ou bordas quadradas. Botões usam <code class="text-emerald-400">rounded-xl</code>. Cards usam <code class="text-emerald-400">rounded-2xl</code>.</p>
+          </div>
+        </div>
+
+        <div class="flex gap-4 p-5 rounded-xl bg-slate-900 border border-slate-800">
+          <div class="w-8 h-8 rounded-lg bg-emerald-500/20 border border-emerald-500/40 flex items-center justify-center text-emerald-400 font-bold shrink-0">6</div>
+          <div>
+            <p class="font-semibold text-white mb-1">Anti-flash obrigatório</p>
+            <p class="text-sm text-slate-400">Script no <code class="text-emerald-400">&lt;head&gt;</code> antes do CSS lendo <code class="text-emerald-400">localStorage('theme')</code> e aplicando a classe <code class="text-emerald-400">dark</code> antes do render.</p>
+          </div>
+        </div>
+
+        <div class="flex gap-4 p-5 rounded-xl bg-slate-900 border border-slate-800">
+          <div class="w-8 h-8 rounded-lg bg-amber-500/20 border border-amber-500/40 flex items-center justify-center text-amber-400 font-bold shrink-0">7</div>
+          <div>
+            <p class="font-semibold text-white mb-1">Estrutura narrativa da LP (Storyboard)</p>
+            <p class="text-sm text-slate-400">A ordem das seções deve seguir: Hero → Como Funciona → Features IA → WhatsApp → Tech Proof → CTA Final.</p>
+          </div>
+        </div>
+
+        <div class="flex gap-4 p-5 rounded-xl bg-slate-900 border border-slate-800">
+          <div class="w-8 h-8 rounded-lg bg-amber-500/20 border border-amber-500/40 flex items-center justify-center text-amber-400 font-bold shrink-0">8</div>
+          <div>
+            <p class="font-semibold text-white mb-1">Efeitos de hover em cards com cor temática</p>
+            <p class="text-sm text-slate-400">Cada card de feature tem sua própria cor de hover: ⚡ emerald · 🤖 violet · 🔍 cyan. Não use hover genérico igual para todos.</p>
+          </div>
+        </div>
+
+    <!-- ============================================================ -->
+    <!-- 10. PROVA DE DOR E ANCORAGEM DE PREÇO                        -->
+    <!-- ============================================================ -->
+    <section id="s10" class="border-t border-slate-800 py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-20">
+      <p class="text-xs font-mono text-emerald-400/60 uppercase tracking-widest mb-2">Seção 10 — Incorporado da Apresentação</p>
+      <h2 class="text-3xl font-bold text-white mb-4">Prova de Dor &amp; Ancoragem de Preço</h2>
+      <p class="text-slate-400 mb-12 max-w-2xl">Elementos de validação de mercado (pesquisa de opinião) e gatilho mental de ancoragem de valor integrados ao Design System.</p>
+
+      <!-- Sub-bloco: Prova de Dor (Estatísticas) -->
+      <div class="mb-14">
+        <h3 class="text-base font-semibold text-slate-300 mb-2">Seção "Prova de Dor" (Estatísticas Reais)</h3>
+        <p class="text-sm text-slate-500 mb-6">Valida a dor do usuário mostrando que a ansiedade com a conta é um problema comum.</p>
+        
+        <div class="bg-slate-900 border border-slate-800 rounded-2xl p-8 sm:p-10">
+          <div class="text-center mb-10 max-w-3xl mx-auto">
+            <span class="text-5xl sm:text-6xl lg:text-7xl font-extrabold bg-gradient-to-r from-emerald-400 via-cyan-400 to-violet-400 bg-clip-text text-transparent block mb-4">
+              84%
+            </span>
+            <h4 class="text-xl sm:text-2xl font-bold text-white mb-2">
+              dos brasileiros se surpreenderam com o valor da conta de luz em algum momento do último ano.
+            </h4>
+            <p class="text-xs text-slate-500 font-mono mt-3">
+              Fonte: Pesquisa Futuro da Energia · LUZ em parceria com Futuros Possíveis, 2025 (2.089 entrevistados)
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 max-w-3xl mx-auto">
+            <div class="p-6 rounded-xl bg-slate-800/60 border border-slate-700/60 text-center">
+              <span class="text-3xl font-extrabold text-emerald-400 block mb-2">96%</span>
+              <p class="text-sm text-slate-300">querem previsibilidade no custo da energia</p>
+            </div>
+            <div class="p-6 rounded-xl bg-slate-800/60 border border-slate-700/60 text-center">
+              <span class="text-3xl font-extrabold text-cyan-400 block mb-2">13%</span>
+              <p class="text-sm text-slate-300">monitoram o consumo ativamente</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sub-bloco: Ancoragem de Preço -->
+      <div>
+        <h3 class="text-base font-semibold text-slate-300 mb-2">Seção "Ancoragem de Preço" (Comparativo de Valor)</h3>
+        <p class="text-sm text-slate-500 mb-6">Quebra de objeção ancorando o investimento de paz de espírito em um custo do dia a dia.</p>
+        
+        <div class="bg-gradient-to-br from-slate-900 via-slate-900 to-slate-950 border border-emerald-500/30 rounded-2xl p-8 text-center max-w-2xl mx-auto shadow-xl shadow-emerald-500/5">
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 mb-4">
+            Previsibilidade Acessível
+          </span>
+          <h4 class="text-2xl font-bold text-white mb-3">
+            Tranquilidade na fatura por menos que uma assinatura de streaming.
+          </h4>
+          <p class="text-sm text-slate-400 mb-6 leading-relaxed">
+            Tenha a sua casa inteligente, alertas de bandeira via WhatsApp e previsão com IA gastando menos que o valor de um café ou uma Netflix por mês.
+          </p>
+          <div class="inline-flex items-center justify-center px-8 py-3.5 rounded-xl text-base font-semibold text-white bg-gradient-to-r from-emerald-500 to-cyan-500 hover:opacity-90 active:scale-95 transition-all duration-150 shadow-lg shadow-emerald-500/25 cursor-pointer">
+            Quero economizar agora
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+  </main>
+</body>
+</html>
